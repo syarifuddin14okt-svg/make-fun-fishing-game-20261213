@@ -1,0 +1,32 @@
+/* Lanternmere shell: the whole game is drawn on one 1280x720 canvas and
+   letterboxed to fit any desktop window. No webfonts, no images, no network. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1026;
+}
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, #2a2350 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, #12303a 0%, transparent 55%),
+    #0b1026;
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+}
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
